@@ -46,7 +46,8 @@ class AgentTests(unittest.TestCase):
             return [paper]
 
         result = ResearchAgent(model, search, 5).run("How does computer vision detect potholes?")
-        self.assertEqual(len(queries_called), 2)
+        self.assertEqual(len(queries_called), 3)  # two planned searches and one bounded refinement
+        self.assertEqual(queries_called[-1], "pothole detection sensor datasets")
         self.assertEqual(len(result["papers"]), 1)
         self.assertEqual(result["papers"][0]["source_id"], "S1")
         self.assertEqual(len(result["queries"]), 3)
