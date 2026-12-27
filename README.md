@@ -4,6 +4,12 @@ An evidence-first research assistant for the real-world problem of finding and s
 
 **AI areas:** agentic AI (plan → tool use → reflect → refine → synthesize), NLP (natural-language query planning and evidence synthesis), and responsible retrieval-augmented generation (RAG).
 
+## Interface preview
+
+![Illustrative Agentic Research Scout report interface mockup](assets/research-scout-ui-mockup.svg)
+
+This is an illustrative report-view mockup. The current project is a command-line tool that prints the cited research brief in Markdown; it does not include a graphical dashboard.
+
 ## What it does
 
 1. Takes a research question in plain language.
