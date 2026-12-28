@@ -29,12 +29,26 @@ The agent never executes model-proposed code or arbitrary tools. Search refineme
 
 No cloud LLM key or Python package installation is needed. OpenAlex provides bibliographic metadata and, where available, abstracts. This project does not bypass paywalls or download full-text papers.
 
-## Quick start
+## Installation
+
+1. Install Git, Python 3.10 or newer, and [Ollama](https://ollama.com/download) for your operating system.
+2. Clone the project and open its root folder:
+
+```sh
+git clone https://github.com/haseeb0033/agentic-research-scout.git
+cd agentic-research-scout
+```
+
+3. Pull a model that fits your hardware. Start Ollama if it is not already running (the desktop application may already have started it):
 
 ```sh
 ollama pull qwen2.5:7b
 ollama serve
 ```
+
+The project uses the Python standard library; there are no Python packages to install. First model download and OpenAlex searches require connectivity; model inference runs on your configured Ollama endpoint.
+
+## Quick start
 
 In another terminal, from the project directory:
 
@@ -49,6 +63,32 @@ python -m research_scout "Your research question" --ollama-url http://127.0.0.1:
 ```
 
 Set `OPENALEX_MAILTO` to your contact email to identify requests to OpenAlex (recommended). The default result count is 8; allowed range is 1–20. The report is written only if `--output` is provided.
+
+## Expected results
+
+A successful run prints Markdown with a research question, a search plan, an evidence-based synthesis and a source bibliography. If you provide `--output report.md`, the same content is saved to that file. The CLI prints a confirmation on standard error. With no retrieved records, the source section states that no source records were returned.
+
+The following shortened **illustrative sample uses the fictional fixture from the mocked agent test**, not a real literature search:
+
+```markdown
+# Research brief: How does computer vision detect potholes?
+
+## Search plan
+- urban pothole detection computer vision
+- pothole detection
+- pothole detection sensor datasets
+
+## Evidence-based synthesis
+Studies report varied detection results [S1].
+
+## Sources
+- [S1] A. Researcher (2024). Pothole detection using computer vision.
+  [Fictional test record; not a real citation.]
+```
+
+Actual source IDs, titles, links, search coverage and generated text vary with the question, corpus and model. A citation identifier alone does not verify that a claim is supported. Open the actual returned papers before using the brief.
+
+**Offline validation:** the mocked regression in [tests/test_agent.py](tests/test_agent.py) checks that the workflow makes two planned searches and one refinement, deduplicates repeated papers, assigns one stable source ID and retains that ID in the report. It also checks that empty questions are rejected. It is not a live retrieval benchmark.
 
 ## Project layout
 
