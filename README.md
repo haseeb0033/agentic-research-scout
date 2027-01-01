@@ -4,6 +4,12 @@ An evidence-first research assistant for the real-world problem of finding and s
 
 **AI areas:** agentic AI (plan → tool use → reflect → refine → synthesize), NLP (natural-language query planning and evidence synthesis), and responsible retrieval-augmented generation (RAG).
 
+## Live browser demo
+
+[Open the working demo](https://haseeb0033.github.io/agentic-research-scout/demo/)
+
+The browser demo exercises the lexical ranking, deduplication, stable evidence IDs and Markdown drafting stages using fictional example data or your own normalized records. It does not call OpenAlex or Ollama or generate synthesis; the full agent remains the Python CLI. Verified in browser: four fixture records produce three unique ranked sources; changing question reorders evidence; two records with same ID produce a single result.
+
 ## Interface preview
 
 ![Illustrative Agentic Research Scout report interface mockup](assets/research-scout-ui-mockup.svg)
